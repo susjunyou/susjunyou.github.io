@@ -1,0 +1,573 @@
+# =============================================================================
+#  susjunyou.github.io — the whole site lives in this file.
+#
+#  Edit a value, then run:   python3 build.py
+#  index.html (English) and zh.html (Chinese) are regenerated from templates/.
+#
+#  i18n convention:  a bare key is English; `key_zh` overrides it on zh.html.
+#    title:    "Publications"      -> used on index.html
+#    title_zh: "论文发表"           -> used on zh.html
+#    title_zh: ""                  -> field is omitted on zh.html
+#  Anything language-neutral (authors, venues, URLs, dates) is written once.
+#  Add `only: [en]` to a list item to keep it off the Chinese page.
+#
+#  Chinese text: inside a folded block (`>-`) every line break becomes a space,
+#  so the builder deletes spaces that sit between two Chinese characters. A space
+#  you want to keep ("北京大学 学术型硕士在读") goes in a quoted one-line string.
+#
+#  `python3 build.py --check` reports missing translations, bad links, contrast
+#  and page-weight problems before you commit.
+# =============================================================================
+
+site:
+  url: "https://susjunyou.github.io/"
+  title: "Junyou Su"
+  title_zh: "苏军又"
+  # <title> and the OG/Twitter card description.
+  description: >-
+    Junyou Su (苏军又) is an M.S. student at Peking University working on
+    data-centric and post-training methods for large language models: data
+    synthesis, data selection and stable alignment.
+  description_zh: >-
+    苏军又，北京大学学术型硕士在读，研究以数据为中心的大模型训练与后训练方法：
+    数据合成、数据筛选与稳定对齐。
+  copyright_year: 2026
+  # Optional: links the footer note at the source of this page. "" hides the link.
+  repo: "https://github.com/susjunyou/susjunyou.github.io"
+
+profile:
+  name: "Junyou Su"
+  name_zh: "苏军又"
+  # The other-script form printed next to the name in the header.
+  name_secondary: "苏军又"
+  name_secondary_zh: "Junyou Su"
+  # Every spelling of my own name, so the builder can bold it in author lists.
+  name_variants: ["Junyou Su", "苏军又"]
+  monogram: "JS"
+  role: "M.S. student, Peking University"
+  role_zh: "北京大学 学术型硕士在读"
+  # This line is also drawn into the OG card, so rerun `--assets` after editing it.
+  # No `·` inside it: the masthead already joins role and affiliation with one.
+  affiliation: "Foundation Model intern, ByteDance Seed"
+  affiliation_zh: "字节跳动 Seed（Foundation Model）实习生"
+  location: "Shenzhen, China"
+  location_zh: "中国深圳"
+  tagline: >-
+    Data-centric LLM training — data synthesis, data selection, stable alignment.
+  tagline_zh: >-
+    以数据为中心的大模型训练 —— 数据合成、数据筛选、稳定对齐。
+  photo_alt: "Portrait of Junyou Su"
+  photo_alt_zh: "苏军又的照片"
+  links:
+    - label: "susjuny@gmail.com"
+      url: "mailto:susjuny@gmail.com"
+    - label: "jysu25@stu.pku.edu.cn"
+      url: "mailto:jysu25@stu.pku.edu.cn"
+    - label: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=IQVjymQAAAAJ&hl=en"
+    - label: "GitHub"
+      url: "https://github.com/susjunyou"
+    - label: "LinkedIn"
+      url: "https://www.linkedin.com/in/junyousu/"
+  # Machine-readable identities for the JSON-LD Person block.
+  same_as:
+    - "https://scholar.google.com/citations?user=IQVjymQAAAAJ&hl=en"
+    - "https://github.com/susjunyou"
+    - "https://www.linkedin.com/in/junyousu/"
+
+# --------------------------------------------------------------------- theme --
+# The only presentation knobs. Everything else is fixed in assets/css/site.css.
+theme:
+  accent: "#1f3864"          # one colour drives links, headings, dark mode
+  max_width: "47rem"         # single-column measure
+  default_lang: "en"         # which page x-default points at
+  dark_mode: "auto"          # auto (follow OS + toggle) | light | dark
+  last_updated: "auto"       # auto = date of the last commit touching this file
+  photo: "assets/img/profile"  # basename; -320/-640 .webp/.jpg come from --assets
+  photo_source: "assets/img/profile.jpeg"
+  show_cofirst_note: true    # print the "* equal contribution" footnote
+  group_by_year: false       # insert year headings in the publication list
+  # Order, visibility and headings of the page. Drop `show: false` on any entry
+  # to hide it; reorder the list to reorder the page. An unknown id is an error.
+  sections:
+    - id: about
+      title: "About"
+      title_zh: "关于"
+    - id: news
+      title: "News"
+      title_zh: "近期动态"
+    - id: publications
+      title: "Selected Publications"
+      title_zh: "代表性论文"
+      # The heading carries the qualifier; the nav bar shares one line with six
+      # other links, so it keeps the short label.
+      nav_title: "Publications"
+      nav_title_zh: "论文"
+    - id: preprints
+      title: "Preprints"
+      title_zh: "预印本"
+    - id: education
+      title: "Education"
+      title_zh: "教育背景"
+    - id: experience
+      title: "Experience"
+      title_zh: "实习与研究经历"
+    - id: projects
+      title: "Delivered Systems"
+      title_zh: "落地项目"
+      nav_title: "Systems"
+      nav_title_zh: "项目"
+    - id: skills
+      title: "Skills"
+      title_zh: "技能"
+      nav: false
+    - id: honors
+      title: "Honors & Awards"
+      title_zh: "获奖情况"
+      nav: false
+
+# ------------------------------------------------------------------- strings --
+# UI labels. Rarely need editing.
+strings:
+  skip: "Skip to content"
+  skip_zh: "跳到正文"
+  nav_label: "Sections"
+  nav_label_zh: "页面导航"
+  lang_switch: "中文"
+  lang_switch_zh: "English"
+  lang_switch_title: "Read this page in Chinese"
+  lang_switch_title_zh: "Read this page in English"
+  theme_toggle: "Switch colour theme"
+  theme_toggle_zh: "切换配色"
+  cofirst_note: "equal contribution (co-first author)."
+  cofirst_note_zh: "共同一作（贡献相同）。"
+  interests: "Interests"
+  interests_zh: "研究兴趣"
+  last_updated: "Last updated"
+  last_updated_zh: "最后更新"
+  # The footer's second line. Empty on both pages, so the line is dropped entirely
+  # (`site.repo` only becomes a link when there is text to hang it on, and GitHub
+  # is already in the masthead contact list). Write a sentence here to bring back.
+  source_note: ""
+  source_note_zh: ""
+
+# --------------------------------------------------------------------- about --
+about:
+  paragraphs:
+    - >-
+      I am an M.S. student at the Shenzhen Graduate School of Peking University,
+      advised by Prof. Wenjia Zhang, and currently an intern with the Seed Speech
+      team at ByteDance Seed, where I work on data for speech foundation models.
+    - >-
+      My research is data-centric: I study how the choice, synthesis and
+      weighting of training data decide what a language model can do after
+      post-training. Recent work covers data selection
+      (<b>InstructDiff</b>, ACL 2026), stable alignment (<b>ASFT</b>, ICLR 2026,
+      merged into <b>LLaMA-Factory</b>) and instruction synthesis
+      (<b>TAG-INSTRUCT</b>, ACL 2025 Findings).
+    - >-
+      Alongside that I build domain models and retrieval systems for urban
+      planning — the <b>PlanGPT</b> line of work — and have shipped three RAG
+      systems as technical lead for Chinese planning institutes.
+  paragraphs_zh:
+    - >-
+      我是北京大学深圳研究生院学术型硕士生，导师为张文佳教授，目前在字节跳动
+      Seed 的 Seed Speech 团队实习，负责语音基座模型（speech foundation model）
+      相关的数据工作。
+    - >-
+      我的研究以数据为中心：训练数据的筛选、合成与加权如何决定大模型在后训练后的
+      能力上限。近期工作包括数据筛选（<b>InstructDiff</b>，ACL 2026）、稳定对齐
+      （<b>ASFT</b>，ICLR 2026，已合入 <b>LLaMA-Factory</b>）与指令数据合成
+      （<b>TAG-INSTRUCT</b>，ACL 2025 Findings）。
+    - >-
+      同时我也在做规划领域的大模型与检索系统 —— <b>PlanGPT</b> 系列 ——
+      并作为技术负责人为三家规划院所交付了 RAG 系统。
+  interests:
+    - "Data selection & synthesis"
+    - "LLM post-training and alignment"
+    - "Domain-specific and multimodal LLMs"
+    - "Spatiotemporal intelligence"
+  interests_zh:
+    - "数据筛选与合成"
+    - "大模型后训练与对齐"
+    - "领域大模型与多模态"
+    - "时空智能"
+
+# ---------------------------------------------------------------------- news --
+# Newest first. Dates are free text: "2026.02", "2026", "Feb 2026" all render.
+news:
+  # Dates are acceptance/notification months, newest first. The list is printed in
+  # file order, so a new item goes at the top.
+  - date: "2026.04"
+    text: "<b>InstructDiff</b> was accepted to the <b>ACL 2026</b> Main Conference."
+    text_zh: "<b>InstructDiff</b> 被 <b>ACL 2026</b> 主会接收。"
+  - date: "2026.02"
+    text: "<b>ASFT</b> was merged into <b>LLaMA-Factory</b>."
+    text_zh: "<b>ASFT</b> 合入 <b>LLaMA-Factory</b>。"
+  - date: "2026.02"
+    text: >-
+      Started as an intern with the Seed Speech team at <b>ByteDance Seed</b>,
+      working on Seed-Audio data.
+    text_zh: "加入<b>字节跳动 Seed</b>（Seed Speech 团队）实习，负责 Seed-Audio 数据工作。"
+  # Dated 2026.01, not 2026.02: the ASFT repo's own news log puts the ICLR
+  # decision at 2026-01-30 and the LLaMA-Factory merge at 2026-02-12
+  # (github.com/hiyouga/LLaMA-Factory commit 675ce8cc). If the notification really
+  # was February, change this date and merge the two items back into one.
+  - date: "2026.01"
+    text: "<b>ASFT</b> was accepted to <b>ICLR 2026</b>."
+    text_zh: "<b>ASFT</b> 被 <b>ICLR 2026</b> 接收。"
+  - date: "2025.11"
+    text: "<b>PlanGPT-VL</b> appeared at the <b>EMNLP 2025</b> Industry Track."
+    text_zh: "<b>PlanGPT-VL</b> 发表于 <b>EMNLP 2025</b> Industry Track。"
+  - date: "2025.09"
+    text: "Began my M.S. at Peking University, Shenzhen Graduate School."
+    text_zh: "入学北京大学深圳研究生院，开始硕士阶段学习。"
+
+# -------------------------------------------------------------- publications --
+# Newest first. Author lists follow the *published* version; `*` marks equal
+# contribution. Paper titles stay in English on both pages. Everything listed is
+# peer-reviewed and accepted, except an entry carrying `kind: review`, which
+# prints a grey "Under review" in place of a venue.
+publications:
+  - id: instructdiff
+    title: >-
+      InstructDiff: Domain-Adaptive Data Selection via Contrastive Entropy for
+      Efficient LLM Fine-Tuning
+    authors: "Junyou Su*, He Zhu*, Xiao Luo, Liyu Zhang, Hong-Yu Zhou, Yun Chen, Peng Li, Yang Liu, Guanhua Chen"
+    venue: "ACL 2026"
+    venue_long: "Annual Meeting of the Association for Computational Linguistics — Main Conference"
+    venue_long_zh: "计算语言学协会年会（ACL）主会"
+    year: 2026
+    kind: main
+    links:
+      anthology: "https://aclanthology.org/2026.acl-long.486/"
+    bullets:
+      - >-
+        Warm-up calibration plus distribution-aware filtering: a contrastive-entropy
+        signal picks the most learnable samples, replacing hand-written domain
+        heuristics.
+      - >-
+        Selecting 10% of the data beats training on all of it — +17% relative on
+        math reasoning and +52% on general instruction following, reproduced on
+        medical QA and code.
+    bullets_zh:
+      - >-
+        提出 Warmup 校准 + 分布感知过滤的统一范式：用对比熵信号识别最具可学习性的
+        样本，不再依赖人工的领域启发式规则。
+      - >-
+        仅用 10% 数据即超过全量训练：数学推理相对提升 17%，通用指令相对提升 52%，
+        并在医疗问答与代码任务上复现。
+
+  - id: asft
+    title: "Anchored Supervised Fine-Tuning"
+    authors: "He Zhu*, Junyou Su*, Peng Lai*, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen"
+    venue: "ICLR 2026"
+    venue_long: "International Conference on Learning Representations"
+    venue_long_zh: "国际表征学习大会（ICLR）"
+    year: 2026
+    kind: conference
+    note: "Merged into <b>LLaMA-Factory</b>."
+    note_zh: "已合入 <b>LLaMA-Factory</b>。"
+    links:
+      openreview: "https://openreview.net/forum?id=PORko7QT64"
+      arxiv: "https://arxiv.org/abs/2509.23753"
+      # The paper's own repo, not hiyouga/LLaMA-Factory: that README never names
+      # ASFT, so the old link dropped a reader into 70 KB of unrelated docs. This
+      # one carries the merge commit (675ce8cc, 2026-02-12) in its news list.
+      code: "https://github.com/zhuchichi56/ASFT"
+    bullets:
+      - >-
+        Dynamic sample weighting with lightweight KL anchoring removes the
+        training drift of Dynamic Fine-Tuning.
+      - >-
+        Casts DFT as reward-weighted regression, which yields a tighter lower
+        bound and steadier convergence than plain SFT.
+      - >-
+        Gains on math, medical QA and code at about 3% of full RL compute;
+        ASFT-LoRA halves GPU memory while keeping them.
+    bullets_zh:
+      - "动态样本加权结合轻量级 KL 锚定，解决 Dynamic Fine-Tuning 的训练漂移问题。"
+      - "首次将 DFT 统一进 Reward-Weighted Regression 框架，证明其下界比 SFT 更紧、收敛更稳定。"
+      - "在数学推理、医学问答与代码生成上稳定提升，计算成本约为全量 RL 训练的 3%；ASFT-LoRA 变体显存降低 50% 仍保持增益。"
+
+  - id: plangpt-vl
+    title: "PlanGPT-VL: Enhancing Urban Planning with Domain-Specific Vision-Language Models"
+    authors: "He Zhu*, Junyou Su*, Minxin Chen*, Wen Wang, Yijie Deng, Guanhua Chen, Wenjia Zhang"
+    venue: "EMNLP 2025"
+    venue_long: "Conference on Empirical Methods in Natural Language Processing — Industry Track"
+    venue_long_zh: "自然语言处理经验方法会议（EMNLP）Industry Track"
+    year: 2025
+    kind: industry
+    links:
+      anthology: "https://aclanthology.org/2025.emnlp-industry.169/"
+      project: "https://behavioral-spatial-ai-lab.github.io/plangpt-vl/"
+    bullets:
+      - >-
+        The PlanAnno-V pipeline synthesises high-quality visual question
+        answering data for urban-planning maps.
+      - >-
+        A critical-point thinking mechanism cuts hallucination through
+        structured verification of each answer.
+      - >-
+        Released PlanBench-V, a benchmark for reading national land-use
+        planning maps.
+    bullets_zh:
+      - "提出 PlanAnno-V 框架，为国土空间规划图件合成高质量视觉问答数据。"
+      - "关键点思维机制通过结构化验证逐步核对答案，显著减少幻觉。"
+      - "发布 PlanBench-V 基准，评测模型对规划图件的识读能力。"
+
+  - id: tag-instruct
+    title: >-
+      TAG-INSTRUCT: Controlled Instruction Complexity Enhancement through
+      Structure-based Augmentation
+    authors: "He Zhu, Zhiwen Ruan, Junyou Su, Xingwei He, Yun Chen, Wenjia Zhang, Guanhua Chen"
+    venue: "ACL 2025 Findings"
+    venue_long: "Findings of the Association for Computational Linguistics"
+    venue_long_zh: "计算语言学协会年会（ACL）Findings"
+    year: 2025
+    kind: findings
+    links:
+      anthology: "https://aclanthology.org/2025.findings-acl.911/"
+    bullets:
+      - >-
+        Compresses instructions into a compact tag space, then expands them
+        again under reinforcement-learning-guided difficulty control.
+      - >-
+        Makes instruction complexity a dial rather than a side effect of prompt
+        rewriting, with better stability across benchmarks.
+    bullets_zh:
+      - "首创将指令压缩到紧凑的标签空间，再通过强化学习引导的标签扩展重建指令。"
+      - "让指令复杂度成为可控的旋钮，而不是提示改写的副产物，跨基准表现更稳定。"
+
+  # AAAI-27 submission. The venue is deliberately not named while the paper is in
+  # double-blind review; on acceptance, replace venue/venue_zh with "AAAI 2027"
+  # and `kind: review` with `kind: conference`.
+  - id: duet
+    title: >-
+      DUET: Relational Query-Level Uncertainty at the Assistant Boundary
+    authors: "Junyou Su, Wen Wang, Yurun Wang, Junyang Chen, Wenjia Zhang"
+    venue: "Under review"
+    venue_zh: "在审"
+    year: 2026
+    kind: review
+    bullets:
+      - >-
+        Reads only the next-token distributions a target model and a few fixed
+        peers place at the end of the prompt, so nothing is generated first.
+      - >-
+        Train-free and label-free: cross-model agreement adds 2.45 macro AUROC
+        over a confidence-only control on the same prefills.
+    bullets_zh:
+      - "只读目标模型与若干固定同伴在提示末端的下一 token 分布，不生成任何答案 token。"
+      - "免训练、免标注：在同一批 prefill 上，跨模型一致性比纯置信度基线高 2.45 个 macro AUROC。"
+
+  # Two 2025 conference papers were dropped from the shown list, not lost. Restore
+  # either by deleting its comment prefix; both were already verified byline-exact.
+  #
+  # - id: irsc
+  #   title: >-
+  #     IRSC: A Zero-Shot Evaluation Benchmark for Information Retrieval in
+  #     Retrieval-Augmented Generation Scenarios
+  #   authors: "Hai Lin*, Shaoxiong Zhan*, Junyou Su*, Hai-Tao Zheng, Hui Wang, Xin Su, Ruitong Liu"
+  #   venue: "NLPCC 2025"
+  #   year: 2025
+  #   kind: conference
+  #   links:
+  #     arxiv: "https://arxiv.org/abs/2409.15763"
+  #
+  # - id: marine-eta
+  #   title: >-
+  #     Research on Estimation Time of Arrival in Marine Traffic Based on Large
+  #     Language Model
+  #   authors: "Junyou Su, Yi Yuan, Yu Liang, Bin Tan, Xuan Song, Zipei Fan"
+  #   venue: "SpatialDI 2025"
+  #   year: 2025
+  #   kind: conference
+  #   links:
+  #     doi: "https://doi.org/10.1007/978-981-95-3102-8_8"
+
+# ----------------------------------------------------------------- preprints --
+# arXiv versions. Listed as preprints on purpose: no conference claim is made.
+preprints:
+  - id: fanno
+    title: "FANNO: Augmenting High-Quality Instruction Data with Open-Sourced LLMs Only"
+    authors: "He Zhu, Junyou Su, Tianle Lun, Yicheng Tao, Wenjia Zhang, Zipei Fan, Guanhua Chen"
+    venue: "arXiv:2408.01323"
+    year: 2024
+    kind: preprint
+    links:
+      arxiv: "https://arxiv.org/abs/2408.01323"
+    bullets:
+      - >-
+        End-to-end instruction synthesis from raw documents using open models
+        only: pre-filtering, seed generation, then UCB-driven augmentation.
+      - >-
+        10K synthesised instructions outperform Alpaca-GPT4 and WizardLM on
+        AlpacaEval 2.0 and Arena-Hard.
+    bullets_zh:
+      - "仅用开源模型从无标注文本端到端合成指令数据：预筛选 → 种子生成 → UCB 动态增强。"
+      - "1 万条合成数据在 AlpacaEval 2.0 与 Arena-Hard 上优于 Alpaca-GPT4、WizardLM。"
+
+  - id: plangpt
+    title: "PlanGPT: Enhancing Urban Planning with Tailored Language Model and Efficient Retrieval"
+    authors: "He Zhu, Wenjia Zhang, Nuoxian Huang, …, Junyou Su, … (12 authors)"
+    venue: "arXiv:2402.19273"
+    year: 2024
+    kind: preprint
+    links:
+      arxiv: "https://arxiv.org/abs/2402.19273"
+      project: "https://behavioral-spatial-ai-lab.github.io/"
+    bullets:
+      - >-
+        A tailored language model and retrieval stack for Chinese urban-planning
+        documents — the first entry in the PlanGPT line of work.
+    bullets_zh:
+      - "面向中文国土空间规划文本的定制大模型与高效检索系统，PlanGPT 系列的起点。"
+
+# ----------------------------------------------------------------- education --
+education:
+  - title: "Peking University"
+    title_zh: "北京大学"
+    logo: pku
+    url: "https://www.pku.edu.cn/"
+    subtitle: "M.S., research track · Shenzhen Graduate School · Advisor: Prof. Wenjia Zhang"
+    subtitle_zh: "学术型硕士 · 深圳研究生院 · 导师：张文佳 教授"
+    date: "2025.09 – 2028.07"
+    bullets:
+      - "Focus: data synthesis, domain-specific LLMs, model post-training."
+    bullets_zh:
+      - "研究方向：数据合成、领域大模型、模型后训练。"
+  - title: "Southern University of Science and Technology"
+    title_zh: "南方科技大学"
+    logo: sustech
+    url: "https://www.sustech.edu.cn/"
+    subtitle: "B.Eng. in Computer Science and Technology · Advisor: Prof. Xuan Song"
+    subtitle_zh: "计算机科学与技术 工学学士 · 导师：宋轩 教授"
+    date: "2021.09 – 2025.07"
+    bullets:
+      - >-
+        GPA 3.87/4.00, top 5%; University Outstanding Graduate and University
+        Outstanding Thesis Award.
+    bullets_zh:
+      - "绩点 3.87/4.00，专业前 5%；校级优秀毕业生、校级优秀毕业论文。"
+
+# ---------------------------------------------------------------- experience --
+# The PKU Behavioral & Spatial Intelligence Lab research-assistant entry
+# (2024.02–2024.07) is intentionally left out; add it back here if wanted.
+experience:
+  - title: "ByteDance Seed — Foundation Model Intern"
+    title_zh: "字节跳动 Seed —— Foundation Model 实习生"
+    logo: bytedance
+    subtitle: "Seed Speech team · China"
+    subtitle_zh: "Seed Speech 团队 · 中国"
+    date: "2026.02 – present"
+    date_zh: "2026.02 – 至今"
+    bullets:
+      - >-
+        Data for speech foundation models (<b>Seed-Audio</b>): building and
+        running the pipeline behind them.
+    bullets_zh:
+      - "语音基座模型（<b>Seed-Audio</b>）的数据工作：数据链路构建与数据处理。"
+  - title: "LocationMind Inc. — Research Fellow (long-term, part-time)"
+    title_zh: "LocationMind Inc. —— 长聘兼职研究员"
+    logo: locationmind
+    url: "https://locationmind.com"
+    subtitle: "Supervisors: Prof. Ryosuke Shibasaki, Dr. Zipei Fan · Tokyo, Japan / remote"
+    subtitle_zh: "负责人：柴崎亮介 教授、范子沛 博士 · 日本东京 / 远程"
+    date: "2024.07 – 2026.01"
+    bullets:
+      - >-
+        Fine-tuned LLMs for ship ETA and trajectory prediction (SpatialDI 2025),
+        then added a maritime-news analysis agent that improves ETA accuracy.
+      - >-
+        With the University of Tokyo, built <b>Mobility Agent</b> on LangChain —
+        an LLM agent with a spatiotemporal trajectory-analysis toolset.
+    bullets_zh:
+      - "微调大模型完成船舶 ETA 与轨迹预测（SpatialDI 2025），并构建海事新闻分析智能体进一步提升预测精度。"
+      - "与东京大学合作，基于 LangChain 构建 <b>Mobility Agent</b>：为大模型配备时空轨迹分析工具集。"
+
+# ------------------------------------------------------------------ projects --
+projects:
+  - title: "RAG assistant for planning knowledge"
+    title_zh: "规划知识问答大模型（RAG）"
+    subtitle: "Beijing Municipal Institute of City Planning & Design · technical lead"
+    subtitle_zh: "北京市城市规划设计研究院 · 技术负责人"
+    date: "2025.03 – 2025.06"
+    bullets:
+      - >-
+        Large-scale OCR ingestion of scanned planning documents into a
+        structured knowledge base, with hierarchical retrieval for precise
+        low-latency answers and voice input for hands-free use.
+    bullets_zh:
+      - "基于高效 OCR 处理海量扫描规划文本并构建结构化知识库；分层检索实现精准低延迟的 RAG；支持语音输入优化交互。"
+  - title: "RAG question answering and automated document review"
+    title_zh: "规划知识问答与智慧审查系统（RAG）"
+    subtitle: "China Academy of Urban Planning & Design, Shenzhen · technical lead"
+    subtitle_zh: "中国城市规划设计研究院（深圳） · 技术负责人"
+    date: "2024.09 – 2024.12"
+    bullets:
+      - >-
+        LLM-driven partitioning of institutional documents into sub-knowledge
+        bases plus hierarchical retrieval; shipped question answering over
+        internal and web sources and automated compliance review.
+    bullets_zh:
+      - "用大模型对院内规划文件分库处理并构建知识库，结合分层检索落地面向院内知识与互联网信息的智能问答与智慧审查系统。"
+  - title: "Other project work"
+    title_zh: "其他项目"
+    bullets:
+      - >-
+        <b>Shenzhen Marine Development Research Promotion Center</b> — co-built a
+        RAG agent for automated review of planning documents.
+      - >-
+        <b>Undergraduate thesis</b> (2024.09–2025.06, university Outstanding
+        Thesis Award) — an LLM agent that mines maritime news to improve ship
+        arrival-time prediction.
+      - >-
+        <b>Mobility Agent</b> (2024.10–2025.03, with the University of Tokyo) —
+        LangChain workflow and toolset for natural-language spatiotemporal
+        analysis.
+    bullets_zh:
+      - "<b>深圳市海洋发展研究促进中心</b> —— 参与开发基于 RAG 的规划文本审查智能体。"
+      - "<b>本科毕业论文</b>（2024.09–2025.06，校级优秀毕业论文）—— 利用大模型构建海事新闻分析智能体，提升船舶到港时间预测精度。"
+      - "<b>Mobility Agent</b>（2024.10–2025.03，与东京大学合作）—— 基于 LangChain 的智能体工作流与工具集，实现自然语言驱动的时空数据分析。"
+
+# -------------------------------------------------------------------- skills --
+skills:
+  - label: "Languages"
+    label_zh: "编程语言"
+    text: "Java, Python > C++, C, SQL > Go, Vue, JavaScript > Verilog, MATLAB"
+  - label: "LLM"
+    label_zh: "大模型"
+    text: >-
+      Data synthesis and selection, SFT / LoRA, RL post-training, prompt
+      engineering, retrieval-augmented generation, agents and multi-agent
+      simulation, deep research
+    text_zh: >-
+      数据合成与筛选、SFT / LoRA 微调、强化学习后训练、提示工程、检索增强生成、
+      智能体与多智能体模拟、Deep Research
+  - label: "Engineering"
+    label_zh: "工程能力"
+    text: >-
+      Full-stack web development; distributed training and evaluation
+      pipelines; LLaMA-Factory contributor
+    text_zh: "前后端全栈开发；分布式训练与评测链路搭建；LLaMA-Factory 开源贡献者"
+
+# -------------------------------------------------------------------- honors --
+honors:
+  - date: "2025"
+    text: >-
+      SUSTech Outstanding Graduate and Outstanding Undergraduate Thesis Award,
+      both university level
+    text_zh: "南方科技大学优秀毕业生（校级）、优秀毕业论文（校级）"
+  - date: "2023, 2024"
+    text: "SUSTech Outstanding Student Award, university level"
+    text_zh: "南方科技大学优秀学生称号（校级）"
+  - date: "2022–2024"
+    text: "SUSTech Outstanding Student Scholarship, 3rd Prize"
+    text_zh: "南方科技大学优秀学生奖学金三等奖"
+  - date: "2023"
+    text: "National College Mathematical Modeling Contest, Provincial 3rd Prize"
+    text_zh: "全国大学生数学建模竞赛省级三等奖"
+  - date: "2021"
+    text: "SUSTech Freshman Scholarship, 2nd Prize"
+    text_zh: "南方科技大学新生奖学金二等奖"

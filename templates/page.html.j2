@@ -1,0 +1,10 @@
+{% extends "base.html.j2" %}
+{#- Sections and their order come from theme.sections in data/site.yml. -#}
+{% block content %}
+{% for sec in sections %}
+<section id="{{ sec.id }}" class="sec sec-{{ sec.id }}">
+  <h2>{{ sec.title }}</h2>
+  {% include "sections/" ~ sec.id ~ ".html.j2" %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{#- Small building blocks shared by the section templates. -#}
+
+{#- Bullet list; renders nothing when there is nothing to say. -#}
+{% macro bullets(items) %}
+{% if items %}
+<ul class="bullets">
+  {% for b in items %}
+  <li>{{ b | rich }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+{#- Title row with a right-aligned date, plus an optional italic subtitle. -#}
+{% macro entry_head(title, date='', url='', subtitle='') %}
+<div class="entry-head">
+  <h3>{% if url %}<a href="{{ url }}" rel="noopener">{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
+  {% if date %}<p class="date">{{ date }}</p>{% endif %}
+</div>
+{% if subtitle %}<p class="sub">{{ subtitle | rich }}</p>{% endif %}
+{% endmacro %}
+
+{#- Date / text pairs: news, honours. -#}
+{% macro dated(items) %}
+<dl class="dated">
+  {% for it in items %}
+  <dt>{{ it.date }}</dt>
+  <dd>{{ it.text | rich }}</dd>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{#- An education / experience / project block. A `logo:` slug moves the whole
+    entry into a two-column grid with the mark in the gutter; `alt` is empty on
+    purpose, because the heading right beside it already names the organisation
+    and a screen reader would otherwise say it twice. -#}
+{% macro record(e) %}
+<div class="record{% if e.logo %} has-logo{% endif %}">
+  {% if e.logo %}<img class="logo" src="assets/img/logo-{{ e.logo }}.png" width="26" height="26" alt="" decoding="async">{% endif %}
+  <div class="record-body">
+    {{ entry_head(e.title, e.date, e.url, e.subtitle) }}
+    {{ bullets(e.bullets) }}
+    {% if e.note %}<p class="sub">{{ e.note | rich }}</p>{% endif %}
+  </div>
+</div>
+{% endmacro %}

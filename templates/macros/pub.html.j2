@@ -1,0 +1,46 @@
+{#- One paper: title + venue on one row, then authors, venue detail, notes, links. -#}
+{% import "macros/ui.html.j2" as ui %}
+
+{% macro entry(p) %}
+<article class="pub" id="pub-{{ p.id }}">
+  <div class="entry-head">
+    <h3>{{ p.title }}</h3>
+    {#- venue-<kind> lets the stylesheet opt identifiers such as "arXiv:2408.01323"
+        out of the small-caps treatment used for conference acronyms. -#}
+    <p class="venue venue-{{ p.kind }}">{{ p.venue }}</p>
+  </div>
+  <p class="authors">
+    {%- for a in p.authors_parsed %}
+    {%- if not loop.first %}, {% endif %}
+    {%- if a.is_me %}<b class="me">{{ a.name }}</b>{% else %}{{ a.name }}{% endif %}
+    {%- if a.marks %}<sup>{{ a.marks }}</sup>{% endif %}
+    {%- endfor %}
+  </p>
+  {% if p.venue_long or p.note %}
+  <p class="sub">{{ p.venue_long }}{% if p.note %}{% if p.venue_long %}<span class="mid">·</span>{% endif %}{{ p.note | rich }}{% endif %}</p>
+  {% endif %}
+  {{ ui.bullets(p.bullets) }}
+  {% if p.link_row %}
+  <p class="links">
+    {% for l in p.link_row %}
+    <a class="chip" href="{{ l.url }}" rel="noopener">{{ l.label }}</a>
+    {% endfor %}
+  </p>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{#- A list of papers, optionally broken into year groups. -#}
+{% macro listing(items, group_by_year=false) %}
+{% if group_by_year %}
+{% set ns = namespace(year=None) %}
+{% for p in items %}
+{% if p.year != ns.year %}{% set ns.year = p.year %}<h4 class="year">{{ p.year }}</h4>{% endif %}
+{{ entry(p) }}
+{% endfor %}
+{% else %}
+{% for p in items %}
+{{ entry(p) }}
+{% endfor %}
+{% endif %}
+{% endmacro %}

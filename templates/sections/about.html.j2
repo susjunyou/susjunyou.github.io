@@ -1,0 +1,6 @@
+{% for p in sec.data.paragraphs %}
+<p>{{ p | rich }}</p>
+{% endfor %}
+{% if sec.data.interests %}
+<p class="interests"><span class="tag">{{ strings.interests }}</span>{% for i in sec.data.interests %}{% if not loop.first %}<span class="mid">·</span>{% endif %}{{ i }}{% endfor %}</p>
+{% endif %}

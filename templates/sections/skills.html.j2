@@ -1,0 +1,6 @@
+<dl class="dated skills">
+  {% for s in sec.data %}
+  <dt>{{ s.label }}</dt>
+  <dd>{{ s.text | rich }}</dd>
+  {% endfor %}
+</dl>

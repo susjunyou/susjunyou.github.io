@@ -1,0 +1,5 @@
+# index.html and zh.html are build products of build.py + data/site.yml.
+# Marking them generated keeps them out of language stats and collapses them in
+# GitHub diffs, without excluding them from the repo (Pages needs them).
+index.html linguist-generated=true
+zh.html    linguist-generated=true

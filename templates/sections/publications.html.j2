@@ -1,0 +1,5 @@
+{% import "macros/pub.html.j2" as pub %}
+{{ pub.listing(sec.data, theme.group_by_year) }}
+{% if theme.show_cofirst_note and sec.data | selectattr('cofirst') | list %}
+<p class="note"><sup>*</sup> {{ strings.cofirst_note }}</p>
+{% endif %}

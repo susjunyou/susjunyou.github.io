@@ -1,0 +1,4 @@
+{% import "macros/ui.html.j2" as ui %}
+{% for e in sec.data %}
+{{ ui.record(e) }}
+{% endfor %}
