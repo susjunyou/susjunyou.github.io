@@ -87,10 +87,11 @@ theme:
   photo_source: "assets/img/profile.jpeg"
   # Tab icon. The original site's favicon, kept as-is: an 819x820 photo that was
   # shipped with a .ico extension. `icon_crop` is [left, top, right, bottom] in
-  # source pixels and is what makes the subject readable at 16 px — the whole
-  # frame shrinks to an unrecognisable speck. Empty icon_source = serif monogram.
+  # source pixels; empty means the whole frame, which is the framing the old site
+  # had and the one asked for here — a tighter crop reads better at 16 px, but it
+  # is not the same picture. Empty icon_source instead = serif monogram.
   icon_source: "assets/img/icon-src.jpg"
-  icon_crop: [285, 60, 685, 460]
+  icon_crop: []
   show_cofirst_note: true    # print the "* equal contribution" footnote
   group_by_year: false       # insert year headings in the publication list
   # Order, visibility and headings of the page. Drop `show: false` on any entry
