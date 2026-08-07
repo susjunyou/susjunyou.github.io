@@ -79,12 +79,18 @@ profile:
 # The only presentation knobs. Everything else is fixed in assets/css/site.css.
 theme:
   accent: "#1f3864"          # one colour drives links, headings, dark mode
-  max_width: "47rem"         # single-column measure
+  max_width: "56rem"         # single-column measure
   default_lang: "en"         # which page x-default points at
   dark_mode: "auto"          # auto (follow OS + toggle) | light | dark
   last_updated: "auto"       # auto = date of the last commit touching this file
   photo: "assets/img/profile"  # basename; -320/-640 .webp/.jpg come from --assets
   photo_source: "assets/img/profile.jpeg"
+  # Tab icon. The original site's favicon, kept as-is: an 819x820 photo that was
+  # shipped with a .ico extension. `icon_crop` is [left, top, right, bottom] in
+  # source pixels and is what makes the subject readable at 16 px — the whole
+  # frame shrinks to an unrecognisable speck. Empty icon_source = serif monogram.
+  icon_source: "assets/img/icon-src.jpg"
+  icon_crop: [285, 60, 685, 460]
   show_cofirst_note: true    # print the "* equal contribution" footnote
   group_by_year: false       # insert year headings in the publication list
   # Order, visibility and headings of the page. Drop `show: false` on any entry
@@ -476,14 +482,16 @@ experience:
     subtitle_zh: "负责人：柴崎亮介 教授、范子沛 博士 · 日本东京 / 远程"
     date: "2024.07 – 2026.01"
     bullets:
+      # No venue in brackets here: that paper is not in the shown list, so citing
+      # it from a job bullet points at nothing a reader can look up.
       - >-
-        Fine-tuned LLMs for ship ETA and trajectory prediction (SpatialDI 2025),
-        then added a maritime-news analysis agent that improves ETA accuracy.
+        Fine-tuned LLMs for ship ETA and trajectory prediction, then added a
+        maritime-news analysis agent that improves ETA accuracy.
       - >-
         With the University of Tokyo, built <b>Mobility Agent</b> on LangChain —
         an LLM agent with a spatiotemporal trajectory-analysis toolset.
     bullets_zh:
-      - "微调大模型完成船舶 ETA 与轨迹预测（SpatialDI 2025），并构建海事新闻分析智能体进一步提升预测精度。"
+      - "微调大模型完成船舶 ETA 与轨迹预测，并构建海事新闻分析智能体进一步提升预测精度。"
       - "与东京大学合作，基于 LangChain 构建 <b>Mobility Agent</b>：为大模型配备时空轨迹分析工具集。"
 
 # ------------------------------------------------------------------ projects --
