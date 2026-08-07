@@ -171,10 +171,14 @@ about:
       (<b>InstructDiff</b>, ACL 2026), stable alignment (<b>ASFT</b>, ICLR 2026,
       merged into <b>LLaMA-Factory</b>) and instruction synthesis
       (<b>TAG-INSTRUCT</b>, ACL 2025 Findings).
+    # Two separate things, kept in two sentences on purpose: PlanGPT is a line of
+    # research models, the RAG systems are delivered engagements for institutes.
+    # An earlier one-sentence version read as if the deliveries *were* PlanGPT.
     - >-
-      Alongside that I build domain models and retrieval systems for urban
-      planning — the <b>PlanGPT</b> line of work — and have shipped three RAG
-      systems as technical lead for Chinese planning institutes.
+      Alongside that I work on the <b>PlanGPT</b> series: domain models for urban
+      planning, from the original <b>PlanGPT</b> to the vision-language
+      <b>PlanGPT-VL</b>, with further work underway. Separately, I have shipped
+      three RAG systems for Chinese planning institutes as technical lead.
   paragraphs_zh:
     - >-
       我是北京大学深圳研究生院学术型硕士生，导师为张文佳教授，目前在字节跳动
@@ -186,8 +190,9 @@ about:
       （<b>ASFT</b>，ICLR 2026，已合入 <b>LLaMA-Factory</b>）与指令数据合成
       （<b>TAG-INSTRUCT</b>，ACL 2025 Findings）。
     - >-
-      同时我也在做规划领域的大模型与检索系统 —— <b>PlanGPT</b> 系列 ——
-      并作为技术负责人为三家规划院所交付了 RAG 系统。
+      同时我也在做 <b>PlanGPT</b> 系列：面向规划领域的大模型，从最初的
+      <b>PlanGPT</b> 到视觉语言版 <b>PlanGPT-VL</b>，后续工作仍在进行。另外，
+      我作为技术负责人为三家规划院所交付了 RAG 系统。
   interests:
     - "Data selection & synthesis"
     - "LLM post-training and alignment"
