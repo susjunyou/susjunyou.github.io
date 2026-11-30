@@ -3,3 +3,7 @@
 {% if theme.show_cofirst_note and sec.data | selectattr('cofirst') | list %}
 <p class="note"><sup>*</sup> {{ strings.cofirst_note }}</p>
 {% endif %}
+{% set scholar = profile.links | selectattr('label', 'equalto', 'Google Scholar') | first | default(none) %}
+{% if scholar %}
+<p class="note"><a href="{{ scholar.url }}" rel="noopener">{{ strings.publications_full_list }}</a></p>
+{% endif %}

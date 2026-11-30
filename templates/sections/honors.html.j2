@@ -1,2 +1,14 @@
-{% import "macros/ui.html.j2" as ui %}
-{{ ui.dated(sec.data) }}
+{% set groups = sec.data %}
+{% if groups and groups[0].date is defined %}
+  {% set groups = [{"entries": groups}] %}
+{% endif %}
+{% for group in groups %}
+<div class="honors-group">
+  {% if group.get('title') %}<h3>{{ group.title }}</h3>{% endif %}
+  <ul class="honors-list">
+    {% for entry in group.entries %}
+    <li><span>{{ entry.text | rich }}</span><span class="date">{{ entry.date }}</span></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}

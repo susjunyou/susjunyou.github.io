@@ -279,6 +279,7 @@ h3 {
 }
 h3 a { text-decoration-color: transparent; }
 h3 a:hover { text-decoration-color: var(--accent-line); }
+.pub h3[id] { scroll-margin-top: 3.4rem; }
 
 .entry-head {
   display: grid;
@@ -468,7 +469,7 @@ html[lang^="zh"] .venue-review { font-style: normal; }
 }
 :lang(en) .interests .tag { font-variant: small-caps; font-size: 0.95rem; }
 
-/* date / text pairs: news, honours, skills */
+/* date / text pairs: news, skills */
 .dated {
   display: grid;
   grid-template-columns: 6.5rem 1fr;
@@ -485,6 +486,24 @@ html[lang^="zh"] .venue-review { font-style: normal; }
 .skills { grid-template-columns: 7.5rem 1fr; }
 .skills dt { color: var(--fg); font-weight: 650; font-size: 0.94rem; }
 .skills dd { font-size: 0.97rem; }
+
+.honors-group + .honors-group { margin-top: 1.15rem; }
+.honors-group h3 {
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font: 600 0.85rem/1.4 var(--ui);
+}
+.honors-list { list-style: none; margin: 0; padding: 0; }
+.honors-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: clamp(0.75rem, 3vw, 1.75rem);
+  padding: 0.45rem 0;
+  line-height: 1.5;
+}
+.honors-list li + li { border-top: 1px solid var(--rule); }
+.honors-list .date { text-align: end; white-space: nowrap; }
 
 /* ---------------------------------------------------------------- footer --- */
 /* `footer.wrap`, not `footer`: the element carries .wrap, whose margin/padding
@@ -527,16 +546,6 @@ html[lang^="zh"] .dated dd,
 html[lang^="zh"] .skills dd { line-height: 1.8; }
 
 /* ------------------------------------------------------------- responsive --- */
-/* Honours are one short line each; at 56rem two date/text pairs fit on a row,
-   which halves a list that ran longer than the section it sits in. `dl` auto-flow
-   does the pairing — no markup change. */
-@media (min-width: 46rem) {
-  .sec-honors .dated {
-    grid-template-columns: 4.6rem 1fr 4.6rem 1fr;
-    gap: 0.5rem 1.2rem;
-  }
-}
-
 @media (max-width: 34rem) {
   .masthead {
     grid-template-columns: 1fr;

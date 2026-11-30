@@ -63,7 +63,7 @@ LINK_LABELS = {
 # Keys that are the same in every language, so `--check` must not ask for a
 # `_zh` twin.  Everything else that holds prose is reported as an i18n gap.
 NEUTRAL_KEYS = {
-    "id", "url", "urls", "links", "email", "emails", "authors", "authors_parsed",
+    "id", "heading_id", "url", "urls", "links", "email", "emails", "authors", "authors_parsed",
     "name", "marks", "is_me", "venue", "date", "year", "kind", "accent", "photo",
     "photo_source", "max_width", "sections", "default_lang", "dark_mode",
     "group_by_year", "show_cofirst_note", "last_updated", "site_url", "show",

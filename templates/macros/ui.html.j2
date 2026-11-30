@@ -39,6 +39,7 @@
   {% if e.logo %}<img class="logo" src="assets/img/logo-{{ e.logo }}.png" width="26" height="26" alt="" decoding="async">{% endif %}
   <div class="record-body">
     {{ entry_head(e.title, e.date, e.url, e.subtitle) }}
+    {% if e.get('description') %}<p>{{ e.description | rich }}</p>{% endif %}
     {{ bullets(e.bullets) }}
     {% if e.note %}<p class="sub">{{ e.note | rich }}</p>{% endif %}
   </div>

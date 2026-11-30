@@ -25,12 +25,10 @@ site:
   title_zh: "苏军又"
   # <title> and the OG/Twitter card description.
   description: >-
-    Junyou Su (苏军又) is an M.S. student at Peking University working on
-    data-centric and post-training methods for large language models: data
-    synthesis, data selection and stable alignment.
+    Junyou Su (苏军又) is an M.S. student at Peking University studying LLM
+    alignment, data synthesis and selection, and domain-specific language models.
   description_zh: >-
-    苏军又，北京大学学术型硕士在读，研究以数据为中心的大模型训练与后训练方法：
-    数据合成、数据筛选与稳定对齐。
+    苏军又，北京大学深圳研究生院学术型硕士生，主要研究大模型对齐、数据合成与筛选，以及领域大语言模型。
   copyright_year: 2026
   # Optional: links the footer note at the source of this page. "" hides the link.
   repo: "https://github.com/susjunyou/susjunyou.github.io"
@@ -53,9 +51,9 @@ profile:
   location: "Shenzhen, China"
   location_zh: "中国深圳"
   tagline: >-
-    Data-centric LLM training — data synthesis, data selection, stable alignment.
+    LLM alignment, data synthesis and selection, and domain-specific language models
   tagline_zh: >-
-    以数据为中心的大模型训练 —— 数据合成、数据筛选、稳定对齐。
+    大模型对齐、数据合成与筛选、领域大语言模型
   photo_alt: "Portrait of Junyou Su"
   photo_alt_zh: "苏军又的照片"
   links:
@@ -110,9 +108,6 @@ theme:
       # other links, so it keeps the short label.
       nav_title: "Publications"
       nav_title_zh: "论文"
-    - id: preprints
-      title: "Preprints"
-      title_zh: "预印本"
     - id: education
       title: "Education"
       title_zh: "教育背景"
@@ -148,6 +143,8 @@ strings:
   theme_toggle_zh: "切换配色"
   cofirst_note: "equal contribution (co-first author)."
   cofirst_note_zh: "共同一作（贡献相同）。"
+  publications_full_list: "Full list on Google Scholar"
+  publications_full_list_zh: "在 Google Scholar 查看完整论文列表"
   interests: "Interests"
   interests_zh: "研究兴趣"
   last_updated: "Last updated"
@@ -163,53 +160,71 @@ about:
   paragraphs:
     - >-
       I am an M.S. student at the Shenzhen Graduate School of Peking University,
-      advised by Prof. Wenjia Zhang, and currently an intern with the Seed Speech
-      team at ByteDance Seed, where I work on data for speech foundation models.
-    - >-
-      My research is data-centric: I study how the choice, synthesis and
-      weighting of training data decide what a language model can do after
-      post-training. Recent work covers data selection
-      (<b>InstructDiff</b>, ACL 2026), stable alignment (<b>ASFT</b>, ICLR 2026,
-      merged into <b>LLaMA-Factory</b>) and instruction synthesis
-      (<b>TAG-INSTRUCT</b>, ACL 2025 Findings).
-    # Two separate things, kept in two sentences on purpose: PlanGPT is a line of
-    # research models, the RAG systems are delivered engagements for institutes.
-    # An earlier one-sentence version read as if the deliveries *were* PlanGPT.
-    - >-
-      Alongside that I work on the <b>PlanGPT</b> series: domain models for urban
-      planning, from the original <b>PlanGPT</b> to the vision-language
-      <b>PlanGPT-VL</b>, with further work underway. Separately, I have shipped
-      three RAG systems for Chinese planning institutes as technical lead.
+      advised by Prof. Wenjia Zhang. I intern with the <b>Seed Model-Speech</b> team
+      at ByteDance Seed, working on training data for <b>SeedAudio</b>, <b>Context TTS 1.5</b>,
+      and <b>SeedAudio Realtime</b>. My work includes synthesizing and augmenting audio
+      samples and building decoupled datasets.
+    - "My research focuses on three areas."
   paragraphs_zh:
     - >-
-      我是北京大学深圳研究生院学术型硕士生，导师为张文佳教授，目前在字节跳动
-      Seed 的 Seed Speech 团队实习，负责语音基座模型（speech foundation model）
-      相关的数据工作。
+      我是北京大学深圳研究生院的学术型硕士生，导师是张文佳教授。目前在字节跳动 Seed 的
+      <b>Seed Model-Speech</b> 团队实习，为 <b>SeedAudio</b>、<b>Context TTS 1.5</b> 和
+      <b>SeedAudio Realtime</b> 准备训练数据。我的工作包括合成和增强音频样本，以及构建解耦数据集。
+    - "我的研究主要有三个方向。"
+  directions:
     - >-
-      我的研究以数据为中心：训练数据的筛选、合成与加权如何决定大模型在后训练后的
-      能力上限。近期工作包括数据筛选（<b>InstructDiff</b>，ACL 2026）、稳定对齐
-      （<b>ASFT</b>，ICLR 2026，已合入 <b>LLaMA-Factory</b>）与指令数据合成
-      （<b>TAG-INSTRUCT</b>，ACL 2025 Findings）。
+      <b>LLM alignment</b> — <a href="https://arxiv.org/abs/2509.23753">ASFT</a> (ICLR 2026),
+      now in <b>LLaMA-Factory</b>, stabilizes fine-tuning using the base model’s predictions.
     - >-
-      同时我也在做 <b>PlanGPT</b> 系列：面向规划领域的大模型，从最初的
-      <b>PlanGPT</b> 到视觉语言版 <b>PlanGPT-VL</b>，后续工作仍在进行。另外，
-      我作为技术负责人为三家规划院所交付了 RAG 系统。
+      <b>Data synthesis and selection</b> — <a href="https://aclanthology.org/2025.findings-acl.911/">TAG-INSTRUCT</a>
+      (ACL 2025 Findings) generates instructions of varying difficulty. Training on a 10% subset
+      selected by <a href="https://aclanthology.org/2026.acl-long.486/">InstructDiff</a> (ACL 2026)
+      outperformed full-data training on mathematical reasoning tasks.
+    - >-
+      <b>Domain-specific language models</b> — Our <b>PlanGPT</b> series includes
+      <a href="https://arxiv.org/abs/2402.19273">PlanGPT</a> for text and
+      <a href="https://aclanthology.org/2025.emnlp-industry.169/">PlanGPT-VL</a>, a vision-language
+      model that answers questions about maps.
+  directions_zh:
+    - >-
+      <b>大模型对齐</b> — <a href="https://arxiv.org/abs/2509.23753">ASFT</a>（ICLR 2026）用基础模型的
+      预测结果作参照，让微调更稳定，现已合入 <b>LLaMA-Factory</b>。
+    - >-
+      <b>数据合成与筛选</b> — <a href="https://aclanthology.org/2025.findings-acl.911/">TAG-INSTRUCT</a>（ACL 2025 Findings）
+      可生成不同难度的指令。在数学推理实验中，用 <a href="https://aclanthology.org/2026.acl-long.486/">InstructDiff</a>（ACL 2026）
+      筛出的 10% 样本训练，比用全部样本训练得分更高。
+    - >-
+      <b>领域大语言模型</b> — <b>PlanGPT</b> 系列包括面向文本的语言模型 <a href="https://arxiv.org/abs/2402.19273">PlanGPT</a>
+      和支持地图问答的视觉语言模型 <a href="https://aclanthology.org/2025.emnlp-industry.169/">PlanGPT-VL</a>。
   interests:
-    - "Data selection & synthesis"
-    - "LLM post-training and alignment"
+    - "LLM alignment"
+    - "Data synthesis & selection"
     - "Domain-specific and multimodal LLMs"
     - "Spatiotemporal intelligence"
   interests_zh:
-    - "数据筛选与合成"
-    - "大模型后训练与对齐"
+    - "大模型对齐"
+    - "数据合成与筛选"
     - "领域大模型与多模态"
     - "时空智能"
 
 # ---------------------------------------------------------------------- news --
 # Newest first. Dates are free text: "2026.02", "2026", "Feb 2026" all render.
 news:
-  # Dates are acceptance/notification months, newest first. The list is printed in
-  # file order, so a new item goes at the top.
+  # Events, newest first.
+  - date: "2026.11"
+    text: >-
+      ByteDance released <a href="https://dreamina.capcut.com/ai-model/seedaudio-1-5"><b>Seed Audio 1.5</b></a>,
+      adding support for video references and separate audio tracks.
+    text_zh: >-
+      字节跳动发布 <a href="https://dreamina.capcut.com/ai-model/seedaudio-1-5"><b>Seed Audio 1.5</b></a>，
+      支持参考视频生成音频，并可分轨输出。
+  - date: "2026.06"
+    text: >-
+      ByteDance introduced <a href="https://seed.bytedance.com/en/seedaudio1_0"><b>Seed Audio 1.0</b></a>,
+      an audio generation model, at the Volcano Engine FORCE conference.
+    text_zh: >-
+      字节跳动在火山引擎 FORCE 原动力大会上发布音频创作模型
+      <a href="https://seed.bytedance.com/zh/seedaudio1_0"><b>Seed Audio 1.0</b></a>。
   - date: "2026.04"
     text: "<b>InstructDiff</b> was accepted to the <b>ACL 2026</b> Main Conference."
     text_zh: "<b>InstructDiff</b> 被 <b>ACL 2026</b> 主会接收。"
@@ -218,9 +233,9 @@ news:
     text_zh: "<b>ASFT</b> 合入 <b>LLaMA-Factory</b>。"
   - date: "2026.02"
     text: >-
-      Started as an intern with the Seed Speech team at <b>ByteDance Seed</b>,
-      working on Seed-Audio data.
-    text_zh: "加入<b>字节跳动 Seed</b>（Seed Speech 团队）实习，负责 Seed-Audio 数据工作。"
+      Joined the <b>Seed Model-Speech</b> team at ByteDance Seed as an intern,
+      working on training data for speech foundation models.
+    text_zh: "加入字节跳动 Seed 的 <b>Seed Model-Speech</b> 团队实习，从事语音基座模型的训练数据工作。"
   # Dated 2026.01, not 2026.02: the ASFT repo's own news log puts the ICLR
   # decision at 2026-01-30 and the LLaMA-Factory merge at 2026-02-12
   # (github.com/hiyouga/LLaMA-Factory commit 675ce8cc). If the notification really
@@ -236,10 +251,8 @@ news:
     text_zh: "入学北京大学深圳研究生院，开始硕士阶段学习。"
 
 # -------------------------------------------------------------- publications --
-# Newest first. Author lists follow the *published* version; `*` marks equal
-# contribution. Paper titles stay in English on both pages. Everything listed is
-# peer-reviewed and accepted, except an entry carrying `kind: review`, which
-# prints a grey "Under review" in place of a venue.
+# Newest first. Paper titles stay in English on both pages; `*` marks equal
+# contribution. Preprints retain their arXiv identifiers.
 publications:
   - id: instructdiff
     title: >-
@@ -247,8 +260,9 @@ publications:
       Efficient LLM Fine-Tuning
     authors: "Junyou Su*, He Zhu*, Xiao Luo, Liyu Zhang, Hong-Yu Zhou, Yun Chen, Peng Li, Yang Liu, Guanhua Chen"
     venue: "ACL 2026"
-    venue_long: "Annual Meeting of the Association for Computational Linguistics — Main Conference"
-    venue_long_zh: "计算语言学协会年会（ACL）主会"
+    venue_long: &acl_main_details >-
+      Annual Meeting of the Association for Computational Linguistics · Main Conference · CCF A
+    venue_long_zh: *acl_main_details
     year: 2026
     kind: main
     links:
@@ -272,10 +286,10 @@ publications:
 
   - id: asft
     title: "Anchored Supervised Fine-Tuning"
-    authors: "He Zhu*, Junyou Su*, Peng Lai*, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen"
+    authors: "He Zhu*, Junyou Su*, Peng Lai, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen"
     venue: "ICLR 2026"
-    venue_long: "International Conference on Learning Representations"
-    venue_long_zh: "国际表征学习大会（ICLR）"
+    venue_long: &iclr_details "International Conference on Learning Representations · CCF A"
+    venue_long_zh: *iclr_details
     year: 2026
     kind: conference
     note: "Merged into <b>LLaMA-Factory</b>."
@@ -306,8 +320,9 @@ publications:
     title: "PlanGPT-VL: Enhancing Urban Planning with Domain-Specific Vision-Language Models"
     authors: "He Zhu*, Junyou Su*, Minxin Chen*, Wen Wang, Yijie Deng, Guanhua Chen, Wenjia Zhang"
     venue: "EMNLP 2025"
-    venue_long: "Conference on Empirical Methods in Natural Language Processing — Industry Track"
-    venue_long_zh: "自然语言处理经验方法会议（EMNLP）Industry Track"
+    venue_long: &emnlp_industry_details >-
+      Conference on Empirical Methods in Natural Language Processing (CCF B) · Industry Track
+    venue_long_zh: *emnlp_industry_details
     year: 2025
     kind: industry
     links:
@@ -316,17 +331,15 @@ publications:
     bullets:
       - >-
         The PlanAnno-V pipeline synthesises high-quality visual question
-        answering data for urban-planning maps.
+        answering data for maps.
       - >-
         A critical-point thinking mechanism cuts hallucination through
         structured verification of each answer.
-      - >-
-        Released PlanBench-V, a benchmark for reading national land-use
-        planning maps.
+      - "Released PlanBench-V, a benchmark for map understanding."
     bullets_zh:
-      - "提出 PlanAnno-V 框架，为国土空间规划图件合成高质量视觉问答数据。"
+      - "提出 PlanAnno-V 框架，为地图视觉问答合成高质量数据。"
       - "关键点思维机制通过结构化验证逐步核对答案，显著减少幻觉。"
-      - "发布 PlanBench-V 基准，评测模型对规划图件的识读能力。"
+      - "发布 PlanBench-V 基准，评测模型的地图理解能力。"
 
   - id: tag-instruct
     title: >-
@@ -334,8 +347,8 @@ publications:
       Structure-based Augmentation
     authors: "He Zhu, Zhiwen Ruan, Junyou Su, Xingwei He, Yun Chen, Wenjia Zhang, Guanhua Chen"
     venue: "ACL 2025 Findings"
-    venue_long: "Findings of the Association for Computational Linguistics"
-    venue_long_zh: "计算语言学协会年会（ACL）Findings"
+    venue_long: &acl_findings_details "Findings of the Association for Computational Linguistics"
+    venue_long_zh: *acl_findings_details
     year: 2025
     kind: findings
     links:
@@ -350,28 +363,6 @@ publications:
     bullets_zh:
       - "首创将指令压缩到紧凑的标签空间，再通过强化学习引导的标签扩展重建指令。"
       - "让指令复杂度成为可控的旋钮，而不是提示改写的副产物，跨基准表现更稳定。"
-
-  # AAAI-27 submission. The venue is deliberately not named while the paper is in
-  # double-blind review; on acceptance, replace venue/venue_zh with "AAAI 2027"
-  # and `kind: review` with `kind: conference`.
-  - id: duet
-    title: >-
-      DUET: Relational Query-Level Uncertainty at the Assistant Boundary
-    authors: "Junyou Su, Wen Wang, Yurun Wang, Junyang Chen, Wenjia Zhang"
-    venue: "Under review"
-    venue_zh: "在审"
-    year: 2026
-    kind: review
-    bullets:
-      - >-
-        Reads only the next-token distributions a target model and a few fixed
-        peers place at the end of the prompt, so nothing is generated first.
-      - >-
-        Train-free and label-free: cross-model agreement adds 2.45 macro AUROC
-        over a confidence-only control on the same prefills.
-    bullets_zh:
-      - "只读目标模型与若干固定同伴在提示末端的下一 token 分布，不生成任何答案 token。"
-      - "免训练、免标注：在同一批 prefill 上，跨模型一致性比纯置信度基线高 2.45 个 macro AUROC。"
 
   # Two 2025 conference papers were dropped from the shown list, not lost. Restore
   # either by deleting its comment prefix; both were already verified byline-exact.
@@ -398,10 +389,8 @@ publications:
   #   links:
   #     doi: "https://doi.org/10.1007/978-981-95-3102-8_8"
 
-# ----------------------------------------------------------------- preprints --
-# arXiv versions. Listed as preprints on purpose: no conference claim is made.
-preprints:
   - id: fanno
+    heading_id: "preprints"    # Previously shared links to the preprints section.
     title: "FANNO: Augmenting High-Quality Instruction Data with Open-Sourced LLMs Only"
     authors: "He Zhu, Junyou Su, Tianle Lun, Yicheng Tao, Wenjia Zhang, Zipei Fan, Guanhua Chen"
     venue: "arXiv:2408.01323"
@@ -431,10 +420,10 @@ preprints:
       project: "https://behavioral-spatial-ai-lab.github.io/"
     bullets:
       - >-
-        A tailored language model and retrieval stack for Chinese urban-planning
-        documents — the first entry in the PlanGPT line of work.
+        The first system in the PlanGPT series combines a domain-specific
+        language model with efficient retrieval.
     bullets_zh:
-      - "面向中文国土空间规划文本的定制大模型与高效检索系统，PlanGPT 系列的起点。"
+      - "PlanGPT 系列的首个系统，结合领域大模型与高效检索。"
 
 # ----------------------------------------------------------------- education --
 education:
@@ -446,9 +435,9 @@ education:
     subtitle_zh: "学术型硕士 · 深圳研究生院 · 导师：张文佳 教授"
     date: "2025.09 – 2028.07"
     bullets:
-      - "Focus: data synthesis, domain-specific LLMs, model post-training."
+      - "Research interests include LLM alignment, data synthesis and selection, and domain-specific LLMs."
     bullets_zh:
-      - "研究方向：数据合成、领域大模型、模型后训练。"
+      - "主要研究大模型对齐、数据合成与筛选，以及领域大语言模型。"
   - title: "Southern University of Science and Technology"
     title_zh: "南方科技大学"
     logo: sustech
@@ -470,16 +459,19 @@ experience:
   - title: "ByteDance Seed — Foundation Model Intern"
     title_zh: "字节跳动 Seed —— Foundation Model 实习生"
     logo: bytedance
-    subtitle: "Seed Speech team · China"
-    subtitle_zh: "Seed Speech 团队 · 中国"
+    subtitle: "Seed Model-Speech · China"
+    subtitle_zh: "Seed Model-Speech · 中国"
     date: "2026.02 – present"
     date_zh: "2026.02 – 至今"
-    bullets:
-      - >-
-        Data for speech foundation models (<b>Seed-Audio</b>): building and
-        running the pipeline behind them.
-    bullets_zh:
-      - "语音基座模型（<b>Seed-Audio</b>）的数据工作：数据链路构建与数据处理。"
+    description: >-
+      Contribute to <b>SeedAudio</b>, <b>Context TTS 1.5</b>, and <b>SeedAudio Realtime</b>
+      through training data synthesis, augmentation, and decoupled dataset development.
+      Prepare data for SeedAudio pretraining and continued training, as well as
+      for real-time speech interaction.
+    description_zh: >-
+      参与 <b>SeedAudio</b>、<b>Context TTS 1.5</b> 和 <b>SeedAudio Realtime</b> 模型工作，
+      主要负责训练数据合成、数据增强和解耦数据构建。为 SeedAudio 的预训练与持续训练提供数据支持，
+      并准备实时语音交互数据。
   - title: "LocationMind Inc. — Research Fellow (long-term, part-time)"
     title_zh: "LocationMind Inc. —— 长聘兼职研究员"
     logo: locationmind
@@ -491,13 +483,16 @@ experience:
       # No venue in brackets here: that paper is not in the shown list, so citing
       # it from a job bullet points at nothing a reader can look up.
       - >-
-        Fine-tuned LLMs for ship ETA and trajectory prediction, then added a
-        maritime-news analysis agent that improves ETA accuracy.
+        Post-trained LLMs with <b>SFT</b> and <b>RL</b> for vessel ETA and
+        trajectory prediction. Integrated a maritime-news analysis agent
+        to improve ETA accuracy.
       - >-
         With the University of Tokyo, built <b>Mobility Agent</b> on LangChain —
         an LLM agent with a spatiotemporal trajectory-analysis toolset.
     bullets_zh:
-      - "微调大模型完成船舶 ETA 与轨迹预测，并构建海事新闻分析智能体进一步提升预测精度。"
+      - >-
+        采用 <b>SFT</b> 与 <b>RL</b> 开展大模型后训练，预测船舶到港时间（ETA）与轨迹，
+        并用海事新闻分析智能体提升 ETA 预测精度。
       - "与东京大学合作，基于 LangChain 构建 <b>Mobility Agent</b>：为大模型配备时空轨迹分析工具集。"
 
 # ------------------------------------------------------------------ projects --
@@ -549,7 +544,7 @@ projects:
 skills:
   - label: "Languages"
     label_zh: "编程语言"
-    text: "Java, Python > C++, C, SQL > Go, Vue, JavaScript > Verilog, MATLAB"
+    text: "Python, Java > C++, C, SQL > Go, Vue, JavaScript > Verilog, MATLAB"
   - label: "LLM"
     label_zh: "大模型"
     text: >-
@@ -568,20 +563,30 @@ skills:
 
 # -------------------------------------------------------------------- honors --
 honors:
-  - date: "2025"
-    text: >-
-      SUSTech Outstanding Graduate and Outstanding Undergraduate Thesis Award,
-      both university level
-    text_zh: "南方科技大学优秀毕业生（校级）、优秀毕业论文（校级）"
-  - date: "2023, 2024"
-    text: "SUSTech Outstanding Student Award, university level"
-    text_zh: "南方科技大学优秀学生称号（校级）"
-  - date: "2022–2024"
-    text: "SUSTech Outstanding Student Scholarship, 3rd Prize"
-    text_zh: "南方科技大学优秀学生奖学金三等奖"
-  - date: "2023"
-    text: "National College Mathematical Modeling Contest, Provincial 3rd Prize"
-    text_zh: "全国大学生数学建模竞赛省级三等奖"
-  - date: "2021"
-    text: "SUSTech Freshman Scholarship, 2nd Prize"
-    text_zh: "南方科技大学新生奖学金二等奖"
+  - title: "Academic service"
+    title_zh: "学术服务"
+    entries:
+      - date: "2026"
+        text: "Reviewer for AAAI, ARR, and WWW"
+        text_zh: "担任 AAAI、ARR 和 WWW 审稿人"
+  - title: "Awards & scholarships"
+    title_zh: "奖项与奖学金"
+    entries:
+      - date: "2025"
+        text: >-
+          SUSTech Outstanding Graduate and Outstanding Undergraduate Thesis Award,
+          both university level
+        text_zh: "南方科技大学优秀毕业生（校级）、优秀毕业论文（校级）"
+      - date: "2023, 2024"
+        date_zh: "2023、2024"
+        text: "SUSTech Outstanding Student Award, university level"
+        text_zh: "南方科技大学优秀学生称号（校级）"
+      - date: "2022–2024"
+        text: "SUSTech Outstanding Student Scholarship, 3rd Prize"
+        text_zh: "南方科技大学优秀学生奖学金三等奖"
+      - date: "2023"
+        text: "National College Mathematical Modeling Contest, Provincial 3rd Prize"
+        text_zh: "全国大学生数学建模竞赛省级三等奖"
+      - date: "2021"
+        text: "SUSTech Freshman Scholarship, 2nd Prize"
+        text_zh: "南方科技大学新生奖学金二等奖"

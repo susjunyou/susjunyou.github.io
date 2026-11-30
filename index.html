@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junyou Su — M.S. student, Peking University</title>
-<meta name="description" content="Junyou Su (苏军又) is an M.S. student at Peking University working on data-centric and post-training methods for large language models: data synthesis, data selection and stable alignment.">
+<meta name="description" content="Junyou Su (苏军又) is an M.S. student at Peking University studying LLM alignment, data synthesis and selection, and domain-specific language models.">
 <meta name="author" content="Junyou Su">
 <link rel="canonical" href="https://susjunyou.github.io/">
 <link rel="alternate" hreflang="en" href="https://susjunyou.github.io/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://susjunyou.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Junyou Su — M.S. student, Peking University">
-<meta property="og:description" content="Junyou Su (苏军又) is an M.S. student at Peking University working on data-centric and post-training methods for large language models: data synthesis, data selection and stable alignment.">
+<meta property="og:description" content="Junyou Su (苏军又) is an M.S. student at Peking University studying LLM alignment, data synthesis and selection, and domain-specific language models.">
 <meta property="og:url" content="https://susjunyou.github.io/">
 <meta property="og:image" content="https://susjunyou.github.io/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 </style>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "alternateName": "\u82cf\u519b\u53c8", "description": "Junyou Su (\u82cf\u519b\u53c8) is an M.S. student at Peking University working on data-centric and post-training methods for large language models: data synthesis, data selection and stable alignment.", "image": "https://susjunyou.github.io/assets/img/profile-640.jpg", "jobTitle": "M.S. student, Peking University", "name": "Junyou Su", "sameAs": ["https://scholar.google.com/citations?user=IQVjymQAAAAJ\u0026hl=en", "https://github.com/susjunyou", "https://www.linkedin.com/in/junyousu/"], "url": "https://susjunyou.github.io/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "alternateName": "\u82cf\u519b\u53c8", "description": "Junyou Su (\u82cf\u519b\u53c8) is an M.S. student at Peking University studying LLM alignment, data synthesis and selection, and domain-specific language models.", "image": "https://susjunyou.github.io/assets/img/profile-640.jpg", "jobTitle": "M.S. student, Peking University", "name": "Junyou Su", "sameAs": ["https://scholar.google.com/citations?user=IQVjymQAAAAJ\u0026hl=en", "https://github.com/susjunyou", "https://www.linkedin.com/in/junyousu/"], "url": "https://susjunyou.github.io/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +51,7 @@
   </picture>
   <div class="identity">
     <h1>Junyou Su<span class="alt" lang="zh-Hans">苏军又</span></h1><p class="role"><span class="seg">M.S. student, Peking University</span><span class="mid">·</span><span class="seg">Foundation Model intern, ByteDance Seed</span></p>
-<p class="where">Shenzhen, China</p><p class="tagline">Data-centric LLM training — data synthesis, data selection, stable alignment.</p>    <ul class="contact">
+<p class="where">Shenzhen, China</p><p class="tagline">LLM alignment, data synthesis and selection, and domain-specific language models</p>    <ul class="contact">
       <li><a href="mailto:susjuny@gmail.com">susjuny@gmail.com</a></li>
       <li><a href="mailto:jysu25@stu.pku.edu.cn">jysu25@stu.pku.edu.cn</a></li>
       <li><a href="https://scholar.google.com/citations?user=IQVjymQAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
@@ -66,7 +66,6 @@
     <a href="#about">About</a>
     <a href="#news">News</a>
     <a href="#publications">Publications</a>
-    <a href="#preprints">Preprints</a>
     <a href="#education">Education</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Systems</a>
@@ -76,20 +75,29 @@
 <main id="main" class="wrap">
 <section id="about" class="sec sec-about">
   <h2>About</h2>
-<p>I am an M.S. student at the Shenzhen Graduate School of Peking University, advised by Prof. Wenjia Zhang, and currently an intern with the Seed Speech team at ByteDance Seed, where I work on data for speech foundation models.</p>
-<p>My research is data-centric: I study how the choice, synthesis and weighting of training data decide what a language model can do after post-training. Recent work covers data selection (<b>InstructDiff</b>, ACL 2026), stable alignment (<b>ASFT</b>, ICLR 2026, merged into <b>LLaMA-Factory</b>) and instruction synthesis (<b>TAG-INSTRUCT</b>, ACL 2025 Findings).</p>
-<p>Alongside that I work on the <b>PlanGPT</b> series: domain models for urban planning, from the original <b>PlanGPT</b> to the vision-language <b>PlanGPT-VL</b>, with further work underway. Separately, I have shipped three RAG systems for Chinese planning institutes as technical lead.</p>
-<p class="interests"><span class="tag">Interests</span>Data selection &amp; synthesis<span class="mid">·</span>LLM post-training and alignment<span class="mid">·</span>Domain-specific and multimodal LLMs<span class="mid">·</span>Spatiotemporal intelligence</p>
+<p>I am an M.S. student at the Shenzhen Graduate School of Peking University, advised by Prof. Wenjia Zhang. I intern with the <b>Seed Model-Speech</b> team at ByteDance Seed, working on training data for <b>SeedAudio</b>, <b>Context TTS 1.5</b>, and <b>SeedAudio Realtime</b>. My work includes synthesizing and augmenting audio samples and building decoupled datasets.</p>
+<p>My research focuses on three areas.</p>
+<ul class="bullets">
+  <li><b>LLM alignment</b> — <a href="https://arxiv.org/abs/2509.23753">ASFT</a> (ICLR 2026), now in <b>LLaMA-Factory</b>, stabilizes fine-tuning using the base model’s predictions.</li>
+  <li><b>Data synthesis and selection</b> — <a href="https://aclanthology.org/2025.findings-acl.911/">TAG-INSTRUCT</a> (ACL 2025 Findings) generates instructions of varying difficulty. Training on a 10% subset selected by <a href="https://aclanthology.org/2026.acl-long.486/">InstructDiff</a> (ACL 2026) outperformed full-data training on mathematical reasoning tasks.</li>
+  <li><b>Domain-specific language models</b> — Our <b>PlanGPT</b> series includes <a href="https://arxiv.org/abs/2402.19273">PlanGPT</a> for text and <a href="https://aclanthology.org/2025.emnlp-industry.169/">PlanGPT-VL</a>, a vision-language model that answers questions about maps.</li>
+</ul>
+
+<p class="interests"><span class="tag">Interests</span>LLM alignment<span class="mid">·</span>Data synthesis &amp; selection<span class="mid">·</span>Domain-specific and multimodal LLMs<span class="mid">·</span>Spatiotemporal intelligence</p>
 </section>
 <section id="news" class="sec sec-news">
   <h2>News</h2>
 <dl class="dated">
+  <dt>2026.11</dt>
+  <dd>ByteDance released <a href="https://dreamina.capcut.com/ai-model/seedaudio-1-5"><b>Seed Audio 1.5</b></a>, adding support for video references and separate audio tracks.</dd>
+  <dt>2026.06</dt>
+  <dd>ByteDance introduced <a href="https://seed.bytedance.com/en/seedaudio1_0"><b>Seed Audio 1.0</b></a>, an audio generation model, at the Volcano Engine FORCE conference.</dd>
   <dt>2026.04</dt>
   <dd><b>InstructDiff</b> was accepted to the <b>ACL 2026</b> Main Conference.</dd>
   <dt>2026.02</dt>
   <dd><b>ASFT</b> was merged into <b>LLaMA-Factory</b>.</dd>
   <dt>2026.02</dt>
-  <dd>Started as an intern with the Seed Speech team at <b>ByteDance Seed</b>, working on Seed-Audio data.</dd>
+  <dd>Joined the <b>Seed Model-Speech</b> team at ByteDance Seed as an intern, working on training data for speech foundation models.</dd>
   <dt>2026.01</dt>
   <dd><b>ASFT</b> was accepted to <b>ICLR 2026</b>.</dd>
   <dt>2025.11</dt>
@@ -106,7 +114,7 @@
     <h3>InstructDiff: Domain-Adaptive Data Selection via Contrastive Entropy for Efficient LLM Fine-Tuning</h3><p class="venue venue-main">ACL 2026</p>
   </div>
   <p class="authors"><b class="me">Junyou Su</b><sup>*</sup>, He Zhu<sup>*</sup>, Xiao Luo, Liyu Zhang, Hong-Yu Zhou, Yun Chen, Peng Li, Yang Liu, Guanhua Chen  </p>
-  <p class="sub">Annual Meeting of the Association for Computational Linguistics — Main Conference</p>
+  <p class="sub">Annual Meeting of the Association for Computational Linguistics · Main Conference · CCF A</p>
   <ul class="bullets">
   <li>Warm-up calibration plus distribution-aware filtering: a contrastive-entropy signal picks the most learnable samples, replacing hand-written domain heuristics.</li>
   <li>Selecting 10% of the data beats training on all of it — +17% relative on math reasoning and +52% on general instruction following, reproduced on medical QA and code.</li>
@@ -121,8 +129,8 @@
   <div class="entry-head">
     <h3>Anchored Supervised Fine-Tuning</h3><p class="venue venue-conference">ICLR 2026</p>
   </div>
-  <p class="authors">He Zhu<sup>*</sup>, <b class="me">Junyou Su</b><sup>*</sup>, Peng Lai<sup>*</sup>, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen  </p>
-  <p class="sub">International Conference on Learning Representations<span class="mid">·</span>Merged into <b>LLaMA-Factory</b>.</p>
+  <p class="authors">He Zhu<sup>*</sup>, <b class="me">Junyou Su</b><sup>*</sup>, Peng Lai, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen  </p>
+  <p class="sub">International Conference on Learning Representations · CCF A<span class="mid">·</span>Merged into <b>LLaMA-Factory</b>.</p>
   <ul class="bullets">
   <li>Dynamic sample weighting with lightweight KL anchoring removes the training drift of Dynamic Fine-Tuning.</li>
   <li>Casts DFT as reward-weighted regression, which yields a tighter lower bound and steadier convergence than plain SFT.</li>
@@ -141,11 +149,11 @@
     <h3>PlanGPT-VL: Enhancing Urban Planning with Domain-Specific Vision-Language Models</h3><p class="venue venue-industry">EMNLP 2025</p>
   </div>
   <p class="authors">He Zhu<sup>*</sup>, <b class="me">Junyou Su</b><sup>*</sup>, Minxin Chen<sup>*</sup>, Wen Wang, Yijie Deng, Guanhua Chen, Wenjia Zhang  </p>
-  <p class="sub">Conference on Empirical Methods in Natural Language Processing — Industry Track</p>
+  <p class="sub">Conference on Empirical Methods in Natural Language Processing (CCF B) · Industry Track</p>
   <ul class="bullets">
-  <li>The PlanAnno-V pipeline synthesises high-quality visual question answering data for urban-planning maps.</li>
+  <li>The PlanAnno-V pipeline synthesises high-quality visual question answering data for maps.</li>
   <li>A critical-point thinking mechanism cuts hallucination through structured verification of each answer.</li>
-  <li>Released PlanBench-V, a benchmark for reading national land-use planning maps.</li>
+  <li>Released PlanBench-V, a benchmark for map understanding.</li>
 </ul>
 
   <p class="links">
@@ -170,26 +178,9 @@
   </p>
 </article>
 
-<article class="pub" id="pub-duet">
-  <div class="entry-head">
-    <h3>DUET: Relational Query-Level Uncertainty at the Assistant Boundary</h3><p class="venue venue-review">Under review</p>
-  </div>
-  <p class="authors"><b class="me">Junyou Su</b>, Wen Wang, Yurun Wang, Junyang Chen, Wenjia Zhang  </p>
-  <ul class="bullets">
-  <li>Reads only the next-token distributions a target model and a few fixed peers place at the end of the prompt, so nothing is generated first.</li>
-  <li>Train-free and label-free: cross-model agreement adds 2.45 macro AUROC over a confidence-only control on the same prefills.</li>
-</ul>
-
-</article>
-
-
-<p class="note"><sup>*</sup> equal contribution (co-first author).</p>
-</section>
-<section id="preprints" class="sec sec-preprints">
-  <h2>Preprints</h2>
 <article class="pub" id="pub-fanno">
   <div class="entry-head">
-    <h3>FANNO: Augmenting High-Quality Instruction Data with Open-Sourced LLMs Only</h3><p class="venue venue-preprint">arXiv:2408.01323</p>
+    <h3 id="preprints">FANNO: Augmenting High-Quality Instruction Data with Open-Sourced LLMs Only</h3><p class="venue venue-preprint">arXiv:2408.01323</p>
   </div>
   <p class="authors">He Zhu, <b class="me">Junyou Su</b>, Tianle Lun, Yicheng Tao, Wenjia Zhang, Zipei Fan, Guanhua Chen  </p>
   <ul class="bullets">
@@ -208,7 +199,7 @@
   </div>
   <p class="authors">He Zhu, Wenjia Zhang, Nuoxian Huang, …, <b class="me">Junyou Su</b>, … (12 authors)  </p>
   <ul class="bullets">
-  <li>A tailored language model and retrieval stack for Chinese urban-planning documents — the first entry in the PlanGPT line of work.</li>
+  <li>The first system in the PlanGPT series combines a domain-specific language model with efficient retrieval.</li>
 </ul>
 
   <p class="links">
@@ -218,6 +209,8 @@
 </article>
 
 
+<p class="note"><sup>*</sup> equal contribution (co-first author).</p>
+<p class="note"><a href="https://scholar.google.com/citations?user=IQVjymQAAAAJ&amp;hl=en" rel="noopener">Full list on Google Scholar</a></p>
 </section>
 <section id="education" class="sec sec-education">
   <h2>Education</h2>
@@ -228,7 +221,7 @@
 <p class="date">2025.09 – 2028.07</p></div>
 <p class="sub">M.S., research track · Shenzhen Graduate School · Advisor: Prof. Wenjia Zhang</p>
     <ul class="bullets">
-  <li>Focus: data synthesis, domain-specific LLMs, model post-training.</li>
+  <li>Research interests include LLM alignment, data synthesis and selection, and domain-specific LLMs.</li>
 </ul>
 
   </div>
@@ -255,11 +248,8 @@
     <div class="entry-head">
   <h3>ByteDance Seed — Foundation Model Intern</h3>
 <p class="date">2026.02 – present</p></div>
-<p class="sub">Seed Speech team · China</p>
-    <ul class="bullets">
-  <li>Data for speech foundation models (<b>Seed-Audio</b>): building and running the pipeline behind them.</li>
-</ul>
-
+<p class="sub">Seed Model-Speech · China</p>
+<p>Contribute to <b>SeedAudio</b>, <b>Context TTS 1.5</b>, and <b>SeedAudio Realtime</b> through training data synthesis, augmentation, and decoupled dataset development. Prepare data for SeedAudio pretraining and continued training, as well as for real-time speech interaction.</p>    
   </div>
 </div>
 
@@ -270,7 +260,7 @@
 <p class="date">2024.07 – 2026.01</p></div>
 <p class="sub">Supervisors: Prof. Ryosuke Shibasaki, Dr. Zipei Fan · Tokyo, Japan / remote</p>
     <ul class="bullets">
-  <li>Fine-tuned LLMs for ship ETA and trajectory prediction, then added a maritime-news analysis agent that improves ETA accuracy.</li>
+  <li>Post-trained LLMs with <b>SFT</b> and <b>RL</b> for vessel ETA and trajectory prediction. Integrated a maritime-news analysis agent to improve ETA accuracy.</li>
   <li>With the University of Tokyo, built <b>Mobility Agent</b> on LangChain — an LLM agent with a spatiotemporal trajectory-analysis toolset.</li>
 </ul>
 
@@ -326,7 +316,7 @@
   <h2>Skills</h2>
 <dl class="dated skills">
   <dt>Languages</dt>
-  <dd>Java, Python > C++, C, SQL > Go, Vue, JavaScript > Verilog, MATLAB</dd>
+  <dd>Python, Java > C++, C, SQL > Go, Vue, JavaScript > Verilog, MATLAB</dd>
   <dt>LLM</dt>
   <dd>Data synthesis and selection, SFT / LoRA, RL post-training, prompt engineering, retrieval-augmented generation, agents and multi-agent simulation, deep research</dd>
   <dt>Engineering</dt>
@@ -335,24 +325,25 @@
 </section>
 <section id="honors" class="sec sec-honors">
   <h2>Honors &amp; Awards</h2>
-<dl class="dated">
-  <dt>2025</dt>
-  <dd>SUSTech Outstanding Graduate and Outstanding Undergraduate Thesis Award, both university level</dd>
-  <dt>2023, 2024</dt>
-  <dd>SUSTech Outstanding Student Award, university level</dd>
-  <dt>2022–2024</dt>
-  <dd>SUSTech Outstanding Student Scholarship, 3rd Prize</dd>
-  <dt>2023</dt>
-  <dd>National College Mathematical Modeling Contest, Provincial 3rd Prize</dd>
-  <dt>2021</dt>
-  <dd>SUSTech Freshman Scholarship, 2nd Prize</dd>
-</dl>
-
+<div class="honors-group">
+<h3>Academic service</h3>  <ul class="honors-list">
+    <li><span>Reviewer for AAAI, ARR, and WWW</span><span class="date">2026</span></li>
+  </ul>
+</div>
+<div class="honors-group">
+<h3>Awards &amp; scholarships</h3>  <ul class="honors-list">
+    <li><span>SUSTech Outstanding Graduate and Outstanding Undergraduate Thesis Award, both university level</span><span class="date">2025</span></li>
+    <li><span>SUSTech Outstanding Student Award, university level</span><span class="date">2023, 2024</span></li>
+    <li><span>SUSTech Outstanding Student Scholarship, 3rd Prize</span><span class="date">2022–2024</span></li>
+    <li><span>National College Mathematical Modeling Contest, Provincial 3rd Prize</span><span class="date">2023</span></li>
+    <li><span>SUSTech Freshman Scholarship, 2nd Prize</span><span class="date">2021</span></li>
+  </ul>
+</div>
 </section>
 </main>
 
 <footer class="wrap">
-  <p>© 2026 Junyou Su<span class="mid">·</span>Last updated 2026-08-07</p>
+  <p>© 2026 Junyou Su<span class="mid">·</span>Last updated 2026-11-30</p>
 </footer>
 <script src="assets/js/site.js"></script>
 </body>
