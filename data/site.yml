@@ -161,15 +161,15 @@ about:
     - >-
       I am an M.S. student at the Shenzhen Graduate School of Peking University,
       advised by Prof. Wenjia Zhang. I intern with the <b>Seed Model-Speech</b> team
-      at ByteDance Seed, working on training data for <b>SeedAudio</b>, <b>Context TTS 1.5</b>,
-      and <b>SeedAudio Realtime</b>. My work includes synthesizing and augmenting audio
+      at ByteDance Seed, working on training data for <b>Seed Audio 1.0</b> and
+      <b>Seed Audio 1.5</b>. My work includes synthesizing and augmenting audio
       samples and building decoupled datasets.
     - "My research focuses on three areas."
   paragraphs_zh:
     - >-
       我是北京大学深圳研究生院的学术型硕士生，导师是张文佳教授。目前在字节跳动 Seed 的
-      <b>Seed Model-Speech</b> 团队实习，为 <b>SeedAudio</b>、<b>Context TTS 1.5</b> 和
-      <b>SeedAudio Realtime</b> 准备训练数据。我的工作包括合成和增强音频样本，以及构建解耦数据集。
+      <b>Seed Model-Speech</b> 团队实习，为 <b>Seed Audio 1.0</b> 和 <b>Seed Audio 1.5</b>
+      准备训练数据。我的工作包括合成和增强音频样本，以及构建解耦数据集。
     - "我的研究主要有三个方向。"
   directions:
     - >-
@@ -464,14 +464,11 @@ experience:
     date: "2026.02 – present"
     date_zh: "2026.02 – 至今"
     description: >-
-      Contribute to <b>SeedAudio</b>, <b>Context TTS 1.5</b>, and <b>SeedAudio Realtime</b>
-      through training data synthesis, augmentation, and decoupled dataset development.
-      Prepare data for SeedAudio pretraining and continued training, as well as
-      for real-time speech interaction.
+      Synthesize and augment audio samples for <b>Seed Audio 1.0</b> and <b>Seed Audio 1.5</b>
+      and build decoupled datasets to support pretraining and continued training.
     description_zh: >-
-      参与 <b>SeedAudio</b>、<b>Context TTS 1.5</b> 和 <b>SeedAudio Realtime</b> 模型工作，
-      主要负责训练数据合成、数据增强和解耦数据构建。为 SeedAudio 的预训练与持续训练提供数据支持，
-      并准备实时语音交互数据。
+      参与 <b>Seed Audio 1.0</b> 和 <b>Seed Audio 1.5</b> 的训练数据工作，主要负责音频样本合成、
+      数据增强和解耦数据集构建，支持模型预训练与持续训练。
   - title: "LocationMind Inc. — Research Fellow (long-term, part-time)"
     title_zh: "LocationMind Inc. —— 长聘兼职研究员"
     logo: locationmind
